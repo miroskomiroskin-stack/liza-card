@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#09020b">
+<title>Для Лизы ❤️</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:radial-gradient(ellipse at center,#321022,#100611 65%,#050207);
+  color:#ffe5ef;
+  font-family:Georgia,serif;
+  text-align:center;
+}
+
+#snow {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+main {
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  padding:35px 20px 60px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+h1 {
+  font-size:clamp(38px,10vw,62px);
+  font-weight:normal;
+  color:#ffd9e8;
+  text-shadow:0 0 25px #ff4389;
+  margin:10px 0 25px;
+}
+
+.flower {
+  font-size:clamp(100px,30vw,160px);
+  animation:bloom 4s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 25px #ff478c);
+}
+
+@keyframes bloom {
+  from {transform:scale(.85) rotate(-8deg)}
+  to {transform:scale(1.12) rotate(8deg)}
+}
+
+button {
+  background:linear-gradient(135deg,#d72b70,#8b164c);
+  color:white;
+  border:1px solid #ff9fca;
+  padding:15px 28px;
+  border-radius:40px;
+  font-size:17px;
+  cursor:pointer;
+  box-shadow:0 0 25px #e52d76;
+  margin:15px;
+}
+
+#start {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:radial-gradient(circle,#42132c,#080208);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:25px;
+}
+
+#start .heart {
+  font-size:85px;
+  animation:heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+  50% {transform:scale(1.2)}
+}
+
+#start p {
+  font-size:27px;
+  color:#ffd8e9;
+}
+
+#start small {
+  color:#b88a9d;
+  font-size:13px;
+}
+
+.hidden {display:none!important}
+
+.message {
+  max-width:540px;
+  width:100%;
+  margin:0 auto;
+  padding:10px 5px;
+}
+
+.line {
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity 1.5s,transform 1.5s;
+  font-size:clamp(19px,5vw,25px);
+  line-height:1.6;
+  margin:22px 0;
+  color:#ffe5ef;
+  text-shadow:0 0 12px #a92c65;
+}
+
+.line.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.gold {
+  color:#ffd38b;
+  font-size:clamp(25px,6vw,32px);
+  text-shadow:0 0 15px #eaa13e;
+}
+
+#sound {
+  position:fixed;
+  top:12px;
+  right:12px;
+  z-index:5;
+  background:#321021;
+  border:1px solid #9a4569;
+  border-radius:25px;
+  padding:8px 13px;
+  font-size:12px;
+  margin:0;
+}
+
+.end-heart {
+  font-size:60px;
+  margin-top:20px;
+  animation:heartbeat 1.3s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<div id="start">
+  <div class="heart">❤️</div>
+  <p>Лиза, это для тебя</p>
+  <small>нажми, чтобы открыть</small>
+  <button onclick="openCard()">Открыть ❤️</button>
+</div>
+
+<button id="sound" class="hidden" onclick="toggleSound()">
+  🔊 звук: вкл
+</button>
+
+<audio id="music" src="liza_audio.mp3" preload="auto" loop></audio>
+
+<main>
+  <h1>Лиза,</h1>
+
+  <div class="flower">🌹</div>
+
+  <div class="message">
+
+    <div class="line show gold">
+      С Новым годом! ❤️
+    </div>
+
+    <div class="line">
+      Пусть в нём будет много тепла,
+      радости и поводов улыбаться.
+    </div>
+
+    <div class="line">
+      Пусть всё задуманное получается.
+    </div>
+
+    <div class="line gold">
+      А теперь я хочу сказать тебе кое-что...
+    </div>
+
+    <div class="line">
+      Спасибо, что ты у меня есть.
+    </div>
+
+    <div class="line gold">
+      Я люблю тебя ❤️
+    </div>
+
+    <div class="line">
+      Спасибо тебе за всё.
+    </div>
+
+    <div class="line">
+      Надеюсь, мы ещё когда-то сможем быть вместе.
+    </div>
+
+    <div class="line">
+      Этот год был хорошим только благодаря тебе.
+    </div>
+
+    <div class="line">
+      Желаю тебе счастья и чтобы ты всегда улыбалась,
+      как во время наших первых прогулок.
+    </div>
+
+    <div class="line gold">
+      У тебя, кстати, красивые глазки :)
+    </div>
+
+    <div class="line">
+      Береги свою улыбку и никогда не переставай
+      быть такой замечательной.
+    </div>
+
+    <div class="line gold">
+      С Новым годом, Лиза ❤️
+    </div>
+
+    <div class="line end-heart">
+      ❤️
+    </div>
+
+  </div>
+</main>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+const music = document.getElementById("music");
+let muted = false;
+
+async function openCard() {
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("sound").classList.remove("hidden");
+
+  try {
+    await music.play();
+  } catch(e) {
+    document.getElementById("sound").textContent = "▶ включить звук";
+  }
+
+  showLines();
+}
+
+function toggleSound() {
+  muted = !muted;
+  music.muted = muted;
+
+  document.getElementById("sound").textContent =
+    muted ? "🔇 звук: выкл" : "🔊 звук: вкл";
+
+  if (!muted) music.play().catch(()=>{});
+}
+
+function showLines() {
+  const lines = document.querySelectorAll(".line");
+  lines.forEach((line,index)=>{
+    if (index === 0) return;
+
+    setTimeout(()=>{
+      line.classList.add("show");
+    }, index * 3500);
+  });
+}
+
+// Снег
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+
+  flakes = Array.from({length:100},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2+1,
+    speed:Math.random()*1.2+.4,
+    drift:Math.random()*0.8-.4
+  }));
+}
+
+function snow() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  flakes.forEach(f=>{
+    f.y += f.speed;
+    f.x += f.drift;
+
+    if(f.y>canvas.height) {
+      f.y=0;
+      f.x=Math.random()*canvas.width;
+    }
+
+    if(f.x>canvas.width) f.x=0;
+    if(f.x<0) f.x=canvas.width;
+
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,230,245,.8)";
+    ctx.fill();
+  });
+
+  requestAnimationFrame(snow);
+}
+
+addEventListener("resize",resize);
+resize();
+snow();
+</script>
+
+</body>
+</html>
+<div class="line gold">
+  У тебя, кстати, красивые глазки ❤️
+</div>
+<div class="line gold">
+  Давай всё вернём? ❤️
+</div>
